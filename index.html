@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3cc4"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CRONOMAPA"><title>CRONOMAPA — Viaja por la historia</title>
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><meta property="og:type" content="website"><meta property="og:title" content="CRONOMAPA — Viaja por la historia"><meta property="og:description" content="Viaja por 20 épocas, encuentra el lugar en el mapa y repara la máquina del tiempo. Gratis, sin anuncios."><meta property="og:image" content="https://jonelpd.github.io/cronomapa/portada.jpg"><meta property="og:url" content="https://jonelpd.github.io/cronomapa/"><meta name="twitter:card" content="summary_large_image"><meta name="description" content="Juego educativo de historia y geografía: viaja por 20 épocas y encuentra el lugar en el mapa."><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#5b3cc4"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="CRONOMAPA"><title>CRONOMAPA — Viaja por la historia</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800;900&display=swap">
 <style>@media(prefers-reduced-motion:reduce){*{animation:none!important}}
 :root{--bg1:#5b3cc4;--bg2:#1fa2c9;--card:#fffaf0;--tx:#2a1a4a;--ac:#ffb400;--ok:#2fb86b;--ko:#e5505a;color-scheme:light}
@@ -243,8 +243,8 @@ seg=(k,a)=>`<div class='seg'>${a.map((t,n)=>`<button class='${CFG[k]==n?'on':''}
 lv=[L('Fácil','Easy'),L('Normal','Normal'),L('Difícil','Hard'),L('Progresivo','Progressive')],
 ch=[CFG.np?L('2 jugadores','2 players'):L('1 jugador','1 player'),lv[CFG.hard],CFG.len?L('Completo','Full')+' ('+ALL.length+')':L('Corto','Short')+' (10)'];
 SV.cfg=[CFG.lg,CFG.np,CFG.hard,CFG.len,CFG.vz,CFG.am,CFG.tm];typeof stopAmb=='function'&&stopAmb();sv();
-$('v').innerHTML=`<div class='mn'><div class='lg'>⏳🗺️</div><h1>CRONOMAPA</h1><p class='tg'>${L('Viaja por la historia','Travel through history')}</p><button class='b' onclick='start()'>▶ ${L('Jugar','Play')}</button><div class='chips'>${ch.map(c=>`<span class='chip'>${c}</span>`).join('')}</div>
-<div class='tiles'><button class='tile' onclick='daily()'><b>📅</b>${T('daily')}<small>${fire?'🔥 '+SV.st:L('¡Nueva época cada día!','A new era every day!')}</small></button><button class='tile' onclick='passport()'><b>📘</b>${L('Pasaporte','Passport')}<small>${done.length}/${ALL.length} · ⭐ ${stars}</small></button></div>
+$('v').innerHTML=`<div class='mn'><img class='hero' src='${en?'portada_en.jpg':'portada.jpg'}' width='1280' height='853' alt='${en?'CRONOMAPA — Travel Through History':'CRONOMAPA — Viaja por la historia'}'><button class='b' onclick='start()'>▶ ${L('Jugar','Play')}</button><div class='chips'>${ch.map(c=>`<span class='chip'>${c}</span>`).join('')}</div>
+<div class='tiles'><button class='tile' onclick='daily()'><b>📅</b>${T('daily').replace(/^[^\p{L}]+/u,'')}<small>${fire?'🔥 '+SV.st:L('¡Nueva época cada día!','A new era every day!')}</small></button><button class='tile' onclick='passport()'><b>📘</b>${L('Pasaporte','Passport')}<small>${done.length}/${ALL.length} · ⭐ ${stars}</small></button></div>
 <details class='set' ${SO?'open':''} ontoggle='SO=this.open'><summary>⚙️ ${L('Ajustes','Settings')}</summary><h4>${T('lang')}</h4>${seg('lg',['Español','English'])}<h4>${T('pls')}</h4>${seg('np',[T('p1'),T('p2')])}<h4>${T('lvl')}</h4>${seg('hard',lv)}<p>${[L('Edades 6-7: mapa con nombres, pistas y más margen.','Ages 6-7: labelled map, hints and more margin.'),L('Edades 8-10: equilibrado.','Ages 8-10: balanced.'),L('Edades 11-13: sin nombres ni pistas.','Ages 11-13: no labels or hints.'),L('Empieza fácil y sube de dificultad en cada época.','Starts easy and gets harder with every era.')][CFG.hard]}</p><h4>${T('trip')}</h4>${seg('len',[T('short'),T('full')])}<h4>${T('voice')}</h4>${seg('vz',[T('off'),T('on')])}<h4>${L('Música de fondo','Background music')}</h4>${seg('am',[T('off'),T('on')])}<h4>${L('Contrarreloj (45 s por mapa)','Time attack (45 s per map)')}</h4>${seg('tm',[T('off'),T('on')])}</details>
 <footer>${L('Dra. Brújula necesita tu ayuda · '+ALL.length+' épocas','Dr. Compass needs your help · '+ALL.length+' eras')}</footer></div>`};
 drawBase();title();
@@ -429,6 +429,39 @@ SA[17]=()=>sP('M205 114 L222 76 L232 84 L246 54 L262 86 L276 114Z','#e4f4fc')+sP
 +[84,102,120,138].map(x=>sR(x,52,12,28,'#e4a23a')+sR(x,52,12,6,'#14141a')+sR(x+8,52,4,28,'rgba(0,0,0,.18)')+sR(x,58,12,1.4,'#14141a')).join('')
 +sR(58,86,126,12,'#f3f1ea')+sR(72,78,98,9,'#ece9df')+sR(90,72,40,7,'#f3f1ea')+Array.from({length:17},(_,i)=>sR(62+i*7.2,90,3.6,3,'#ffd86b')).join('')+Array.from({length:13},(_,i)=>sR(76+i*7.2,81,3.6,2.6,'#ffd86b')).join('')
 +sP('M38 98 L188 98 L184 110 Q116 120 50 112Z','#15171c')+sP('M50 112 Q116 120 184 110 L183 113 Q116 123 49 115Z','#a31f1f')+sR(38,98,150,1.8,'#f3f1ea');
+</script>
+
+<script>
+/* ---- v11: reloj de la partida, récords y logros ---- */
+let RUN={t:0,last:0,on:false};
+const fmt=ms=>{const s=Math.round(ms/1000),h=s/3600|0,m=(s%3600)/60|0,q=s%60,p=n=>String(n).padStart(2,'0');return (h?h+':'+p(m):m)+':'+p(q)},
+MD=['🥇','🥈','🥉'],MN=[['Viajero relámpago','Lightning traveler'],['Viajero veloz','Fast traveler'],['Viajero constante','Steady traveler']],
+medal=(full,ms)=>{const m=ms/6e4,g=full?15:7,s=full?25:12;return m<g?0:m<s?1:2};
+const clk=document.createElement('div');clk.id='clk';clk.style.cssText='position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:10px;z-index:19;display:none;background:rgba(0,0,0,.5);color:#fff;font:900 15px Nunito,sans-serif;padding:4px 12px;border-radius:99px';document.body.appendChild(clk);
+const showClk=on=>{clk.style.display=on?'block':'none'};
+setInterval(()=>{const n=Date.now();if(RUN.on&&!document.hidden&&!DAILY)RUN.t+=Math.min(n-RUN.last,2000);RUN.last=n;if(RUN.on)clk.textContent='⏱ '+fmt(RUN.t)},500);
+function saveRun(ms){const k=(CFG.len?'F':'S')+(CFG.np+1);SV.rec=SV.rec||{};const r=SV.rec[k]||{n:0},prev=r.b;r.n++;if(!prev||ms<prev)r.b=ms;SV.rec[k]=r;SV.hist=[{ms,k,h:CFG.hard,d:Date.now()}].concat(SV.hist||[]).slice(0,10);sv();return{prev,rec:!prev||ms<prev,k}}
+const _s11=start;start=function(){_s11();RUN={t:0,last:Date.now(),on:true};showClk(true)};
+const _d11=daily;daily=function(){RUN.on=false;showClk(false);_d11()};
+const _t11=title;title=function(){_t11();RUN.on=false;showClk(false)};
+const _e11=end;end=function(){const was=RUN.on;RUN.on=false;showClk(false);_e11();if(!was)return;
+const ms=RUN.t,o=saveRun(ms),en=LG=='en',md=medal(CFG.len,ms),cd=$('v').querySelector('.card');if(!cd)return;
+const html=`<div style='background:#fff3cf;border-radius:16px;padding:10px 14px;margin:10px 0;text-align:center'><div style='font-size:15px;font-weight:800'>${en?'Total time':'Tiempo total'}</div><div style='font-size:34px;font-weight:900'>⏱ ${fmt(ms)}</div><div style='font-weight:800'>${MD[md]} ${MN[md][en?1:0]}</div><div style='font-weight:800;margin-top:4px'>${o.rec?'🏆 '+(o.prev?(en?'New record!':'¡Nuevo récord!'):(en?'First achievement saved!':'¡Primer logro guardado!')):(en?'Your best: ':'Tu mejor tiempo: ')+fmt(SV.rec[o.k].b)}</div></div>`,h=cd.querySelector('h2,h1,h3');h?h.insertAdjacentHTML('afterend',html):cd.insertAdjacentHTML('afterbegin',html)};
+const _pp2=passport;passport=function(){_pp2();const pg=document.querySelector('.pg');if(!pg||!SV.rec)return;const en=LG=='en',nm={S1:en?'Short · 1 player':'Corto · 1 jugador',F1:en?'Full · 1 player':'Completo · 1 jugador',S2:en?'Short · 2 players':'Corto · 2 jugadores',F2:en?'Full · 2 players':'Completo · 2 jugadores'},
+rows=Object.keys(nm).filter(k=>SV.rec[k]).map(k=>{const r=SV.rec[k];return `<div class='bg1 on' style='flex:1 1 140px;opacity:1'><b>${MD[medal(k[0]=='F',r.b)]}</b>${nm[k]}<br>⏱ ${fmt(r.b)}<br><small>${r.n}× ${en?'completed':'completado'}</small></div>`}).join('');
+if(rows)pg.insertAdjacentHTML('beforebegin',`<h3>🏆 ${en?'Achievements':'Logros'}</h3><div class='bd'>${rows}</div>`)};
+</script>
+
+<script>
+/* ---- v12: portada en el menú (cabecera + fondo difuminado) ---- */
+const st12=document.createElement('style');st12.textContent=`.hero{width:100%;height:auto;aspect-ratio:1280/853;border-radius:22px;display:block;margin:0 0 16px;box-shadow:0 12px 34px rgba(0,0,0,.5);border:2px solid rgba(255,255,255,.4);background:#3a2a8a}.mn{padding-top:1.5vh}#mbg{position:fixed;inset:-30px;z-index:-1;background:linear-gradient(160deg,rgba(91,60,196,.6),rgba(31,162,201,.4)),#2a1a6a var(--bg,url(portada.jpg)) center/cover;filter:blur(16px) brightness(.7) saturate(1.3);display:none}`;document.head.appendChild(st12);
+const mbg=document.createElement('div');mbg.id='mbg';document.body.appendChild(mbg);
+const bgm=on=>{mbg.style.display=on?'block':'none';document.body.style.background=on?'transparent':'';document.documentElement.style.background=on?'#2a1a6a':''};
+const _t12=title;title=function(){_t12();mbg.style.setProperty('--bg',`url(${LG=='en'?'portada_en.jpg':'portada.jpg'})`);bgm(true)};['portada.jpg','portada_en.jpg'].forEach(u=>{try{new Image().src=u}catch(e){}});
+const _s12=start;start=function(){bgm(false);_s12()};
+const _d12=daily;daily=function(){bgm(false);_d12()};
+const _p12=passport;passport=function(){bgm(false);_p12()};
+bgm(true);
 </script>
 
 <script>
