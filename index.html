@@ -380,6 +380,58 @@ SA[14]=()=>sP('M0 126 Q80 114 160 124 T300 120 V150H0Z','#3b8fc4')+sP('M0 126 Q8
 </script>
 
 <script>
+/* ---- v10: figuras centrales redibujadas (dinosaurio, pirámides, barcos) ---- */
+const lp=(a,b,t)=>[a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t],
+pyr=(A,L,F,R,c1,c2,n)=>{let o=sP(`M${A} L${L} L${F}Z`,c1)+sP(`M${A} L${F} L${R}Z`,c2);for(let i=1;i<=n;i++){const t=i/(n+1),a=lp(A,L,t),f=lp(A,F,t),r=lp(A,R,t);o+=`<path d='M${a} L${f} L${r}' fill='none' stroke='rgba(0,0,0,.13)' stroke-width='.7'/>`}return o+`<path d='M${A} L${F}' stroke='rgba(255,255,255,.5)' stroke-width='1'/>`},
+ln=(d,c,w)=>`<path d='${d}' fill='none' stroke='${c}' stroke-width='${w}' stroke-linecap='round' stroke-linejoin='round'/>`,
+frd=d=>`<path d='${d}' fill='none' stroke='#2f7a3a' stroke-width='7' stroke-dasharray='1.6 2.4' stroke-linecap='round'/>`+ln(d,'#1f5a2a',1.3),
+tier=(n,N,cx,w0,dw,y0,h,c1,c2)=>{let o='';for(let i=0;i<N;i++){const w=w0-i*dw,x=cx-w/2,y=y0-i*h;o+=sR(x,y,w,h,i%2?c1:c2)+sR(x+w-w*.1,y,w*.1,h,'rgba(0,0,0,.15)')+sR(x,y,w,1.2,'rgba(255,255,255,.35)')}return o};
+/* Velociraptor emplumado, corriendo, delante de un volcán */
+SA[0]=()=>sP('M165 125 L210 58 L255 125Z','#5b2b1b')+sP('M200 66 L220 66 L226 76 L196 76Z','#ff7a1a')+sC(208,48,9,'#ccc')+frd('M14 128 Q10 100 30 84')+frd('M22 128 Q22 106 34 98')+frd('M286 128 Q292 108 274 96')
++`<defs><linearGradient id='dg' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='#8a4519'/><stop offset='.55' stop-color='#b8691f'/><stop offset='1' stop-color='#e8bf86'/></linearGradient></defs><g transform='translate(8,16) scale(.84)'><ellipse cx='112' cy='128' rx='64' ry='4' fill='rgba(0,0,0,.25)'/>`
++ln('M126 96 L148 116 L158 129','#6f3813',6)+ln('M158 129 L169 127','#1b1b1b',2.4)
++`<g transform='translate(0,-12)'><path d='M36 82 Q42 73 54 73 Q62 73 66 78 Q76 70 82 76 Q92 86 108 82 Q132 78 150 90 Q178 96 206 104 L206 107 Q172 102 146 106 Q120 116 100 108 Q84 104 76 96 Q66 94 62 88 Q48 90 36 82Z' fill='url(#dg)' stroke='#6f3813' stroke-width='1'/>`
++[[96,80,6,14],[110,80,4,14],[126,82,4,13],[146,88,3,12],[168,94,2,10]].map(a=>`<path d='M${a[0]} ${a[1]} q${a[2]} ${a[3]/2} 0 ${a[3]}' stroke='#5a2c0e' stroke-width='2.6' fill='none' opacity='.7'/>`).join('')
++`<path d='M106 94 Q126 86 138 102 Q142 116 130 121 L116 119 Q104 110 106 94Z' fill='#b8691f' stroke='#6f3813' stroke-width='1'/><path d='M112 95 Q124 90 132 100' stroke='rgba(255,255,255,.3)' stroke-width='2' fill='none'/></g>`
++ln('M128 106 L114 126 L98 130','#9a5218',5.5)+`<path d='M98 130 l-7 -1 M98 130 l-6 3 M108 127.5 q-8 -3 -7 -11' stroke='#1b1b1b' stroke-width='1.7' fill='none' stroke-linecap='round'/>`
++`<g transform='translate(0,-12)'>`+ln('M80 92 Q70 99 60 95','#9a5218',3.2)+`<path d='M60 95 l-5 -2 M60 95 l-5 2 M60 95 l-3 4' stroke='#1b1b1b' stroke-width='1.2' fill='none'/><path d='M82 90 Q76 78 60 80 Q66 85 58 88 Q68 87 64 94 Q74 92 82 90Z' fill='#2a8a9c' stroke='#1b5f6e' stroke-width='.6'/><path d='M196 102 L224 90 L219 101 L228 108 L206 107Z' fill='#2a8a9c' stroke='#1b5f6e' stroke-width='.6'/>`
++ln('M66 78 Q70 69 79 72','#2a8a9c',2.4)+`<path d='M36 83 Q48 89 62 87' stroke='#4a1f08' stroke-width='1' fill='none'/><path d='M40 84.5 l1.5 3 l1.5 -2.5 l1.5 3 l1.5 -2.5 l1.5 3 l1.5 -2.5' fill='#fff'/><circle cx='55' cy='78' r='2.7' fill='#ffd24a'/><circle cx='55.4' cy='78' r='1.2' fill='#111'/><circle cx='42' cy='77' r='.9' fill='#3a1606'/></g></g>`;
+/* Egipto: tres pirámides con caras iluminadas y sombreadas, hiladas de piedra y palmera */
+SA[1]=()=>sP('M0 126 Q60 114 140 124 T300 120 V150H0Z','#e6b25c')+pyr([268,88],[246,120],[266,124],[294,119],'#ecd08c','#bd9650',3)+pyr([74,74],[36,122],[70,127],[112,121],'#efcf84','#bf9248',5)+pyr([172,46],[88,124],[166,134],[262,122],'#f0cf7c','#b88a42',8)+sR(18,98,3,28,'#6b4a2a')+sP('M19 98 Q6 88 0 96 Q10 94 19 98Z','#3f8f3f')+sP('M19 98 Q32 86 40 94 Q28 94 19 98Z','#4fa04f')+sP('M19 98 Q14 84 22 80 Q22 90 19 98Z','#3a8a3a');
+/* Vikingos: drakkar con proa de dragón, escudos, vela a rayas y remos */
+SA[4]=()=>{const y=x=>84+18*(1-((x-152)/100)**2),sail='M104 36 L198 36 L192 84 Q150 92 110 84Z';
+return ln('M150 34 L52 82 M150 34 L252 82','#3a2410',.8)+[90,120,150,180,210].map(x=>ln(`M${x} ${y(x)+8} L${x-13} ${y(x)+30}`,'#6b4220',1.8)).join('')
++`<clipPath id='vk'><path d='${sail}'/></clipPath><path d='${sail}' fill='#f1e6c8'/><g clip-path='url(#vk)'>${[0,2,4,6,8].map(n=>sR(104+n*10.5,36,10.5,60,'#b83227')).join('')}<path d='M104 60 Q150 70 198 58 V90 H104Z' fill='rgba(0,0,0,.12)'/></g>`
++sR(148,34,4,66,'#4a2c14')+sR(100,34,102,3.2,'#4a2c14')+sR(100,34,102,1,'rgba(255,255,255,.3)')
++`<path d='M52 84 Q152 120 252 84 Q152 144 52 84Z' fill='#7a4a24' stroke='#3f2410' stroke-width='1'/>`+ln('M58 88 Q152 130 246 88','rgba(0,0,0,.28)',1)+ln('M60 92 Q152 138 244 92','rgba(255,255,255,.14)',1)
++[0,1,2,3,4,5,6,7].map(n=>{const x=74+n*20.5;return sC(x,y(x)+5,4.3,n%2?'#e7c04a':'#b5342a')+sC(x,y(x)+5,1.3,'#3f2410')}).join('')
++`<path d='M52 84 Q38 72 44 56 Q48 50 56 54 Q52 62 56 68 Q60 78 64 90Z' fill='#5a3418' stroke='#2e1a0a' stroke-width='.8'/><path d='M44 56 q-6 2 -6 6 q5 0 8 -2' fill='#b5342a'/><circle cx='51' cy='57' r='1.5' fill='#ffd24a'/><path d='M252 84 Q264 72 258 58 Q252 66 250 76Z' fill='#5a3418' stroke='#2e1a0a' stroke-width='.8'/>`};
+/* Maya: El Castillo de Chichén Itzá con 9 niveles, escalinata y templo */
+SA[10]=()=>sC(34,104,22,'#2f7a45')+sC(268,102,24,'#2a6e3e')+sR(30,110,6,14,'#4a3320')+sR(264,110,6,16,'#4a3320')+tier(0,9,150,152,14,112,8,'#cbb890','#d6c69f')
++sP('M139 120 L144 52 L156 52 L161 120Z','#ece0c2')+Array.from({length:21},(_,i)=>{const yy=54+i*3.1,d=(yy-52)/68*5;return `<path d='M${144-d} ${yy} H${156+d}' stroke='rgba(0,0,0,.13)' stroke-width='.7'/>`}).join('')+sP('M135 120 L142.5 52 L144 52 L139 120Z','#9c8a62')+sP('M165 120 L157.5 52 L156 52 L161 120Z','#9c8a62')
++sR(134,38,32,14,'#d6c69f')+sR(145,42,10,10,'#2b261c')+sR(131,33,38,5,'#b9a57c')+sR(134,38,32,1.5,'rgba(255,255,255,.4)');
+/* Aztecas: Templo Mayor con doble escalinata y dos santuarios, lago y volcán nevado */
+SA[19]=()=>sP('M-10 116 L50 52 L110 116Z','#6e7fa8')+sP('M38 65 L50 52 L62 65 L56 62 L50 66 L44 62Z','#fff')+sR(0,116,300,34,'#3b7fc4')+sR(0,117,96,5,'#b8a98a')+sR(204,117,96,5,'#b8a98a')+tier(0,4,150,134,14,106,11,'#cdbf9e','#d9cdae')
++sP('M126 117 L131 63 L138 63 L141 117Z','#eadfc0')+sP('M159 117 L162 63 L169 63 L174 117Z','#eadfc0')+sR(141,63,18,54,'rgba(0,0,0,.1)')+Array.from({length:8},(_,i)=>sR(128-i*.3,70+i*6,12,.9,'rgba(0,0,0,.18)')+sR(160+i*.3,70+i*6,12,.9,'rgba(0,0,0,.18)')).join('')
++sR(120,46,28,17,'#2e6fb5')+sR(152,46,28,17,'#b8352b')+sR(117,42,34,5,'#d4c9a8')+sR(149,42,34,5,'#d4c9a8')+sR(130,52,8,11,'#1f1b16')+sR(162,52,8,11,'#1f1b16')+ln('M134 42 V34 M166 42 V34','#6b4a2a',1.2)+sP('M134 34 l9 2 l-9 3Z','#e8c84a')+sP('M166 34 l9 2 l-9 3Z','#e8c84a')
++sR(104,128,92,1.4,'rgba(255,255,255,.3)')+sR(116,134,68,1.2,'rgba(255,255,255,.22)')+sR(222,126,26,4,'#5da34e')+sR(250,131,22,4,'#4f9644');
+/* Cristóbal Colón: nao con castillo de popa, tres mástiles y velas con cruz roja */
+SA[8]=()=>{const cross=(x,y,w,h)=>sR(x-w*.14,y,w*.28,h,'#b3261e')+sR(x-w*.5,y+h*.32,w,h*.26,'#b3261e'),sl='#f2e8cc';
+return ln('M62 96 L38 86','#3a2410',2)+sR(148,20,4,74,'#3a2410')+sR(98,38,4,56,'#3a2410')+sR(204,38,3.4,40,'#3a2410')+ln('M150 22 L62 96 M150 22 L244 66 M100 40 L62 96','#2a1808',.7)
++sP('M110 30 L192 30 L187 70 Q150 78 115 70Z',sl)+sP('M122 12 L180 12 L178 28 L124 28Z',sl)+sP('M78 44 L122 44 L119 78 Q100 83 81 78Z',sl)+sP('M204 42 L252 69 L206 72Z','#efe3c0')
++cross(151,36,40,30)+cross(151,13,14,13)+cross(100,50,26,22)+`<path d='M110 30 Q150 40 192 30 L187 70 Q150 78 115 70Z' fill='rgba(0,0,0,.07)'/>`+sP('M150 20 l18 4 l-18 4Z','#c0392b')+sP('M246 66 l-14 -4 l0 8Z','#e8c84a')
++`<path d='M62 96 Q90 122 150 124 L216 122 Q240 118 244 98 L248 64 L222 64 L222 80 L118 88 L92 92 Q74 92 62 96Z' fill='#6d3f1c' stroke='#3a2410' stroke-width='1'/>`+ln('M70 101 Q100 117 150 118 L214 116 Q236 113 243 99','#d9a441',2)+ln('M74 108 Q104 122 150 122','rgba(0,0,0,.25)',1)
++sR(226,70,6,6,'#f2d27a')+sR(236,70,6,6,'#f2d27a')+sR(222,62,28,3,'#3a2410')+sR(124,86,92,2,'#3a2410')};
+/* Titanic: casco negro con línea roja, 4 chimeneas, cubiertas con ventanas iluminadas e iceberg facetado */
+SA[17]=()=>sP('M205 114 L222 76 L232 84 L246 54 L262 86 L276 114Z','#e4f4fc')+sP('M246 54 L262 86 L276 114 L252 114Z','#a6d2ea')+sP('M222 76 L232 84 L240 114 L205 114Z','#c5e6f6')+ln('M246 54 L252 114 M232 84 L246 100','rgba(90,150,190,.5)',.8)+sP('M205 114 Q240 138 276 114Z','rgba(150,210,240,.4)')
++[84,102,120,138].map(x=>ln(`M${x+6} 50 Q${x+14} 38 ${x+26} 30`,'rgba(220,220,230,.28)',5)).join('')
++sR(60,70,12,1.6,'#222')+sR(60,50,1.6,24,'#2a2a2a')+sR(178,56,1.6,24,'#2a2a2a')
++[84,102,120,138].map(x=>sR(x,52,12,28,'#e4a23a')+sR(x,52,12,6,'#14141a')+sR(x+8,52,4,28,'rgba(0,0,0,.18)')+sR(x,58,12,1.4,'#14141a')).join('')
++sR(58,86,126,12,'#f3f1ea')+sR(72,78,98,9,'#ece9df')+sR(90,72,40,7,'#f3f1ea')+Array.from({length:17},(_,i)=>sR(62+i*7.2,90,3.6,3,'#ffd86b')).join('')+Array.from({length:13},(_,i)=>sR(76+i*7.2,81,3.6,2.6,'#ffd86b')).join('')
++sP('M38 98 L188 98 L184 110 Q116 120 50 112Z','#15171c')+sP('M50 112 Q116 120 184 110 L183 113 Q116 123 49 115Z','#a31f1f')+sR(38,98,150,1.8,'#f3f1ea');
+</script>
+
+<script>
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(document.getElementById('inst'))return;const b=document.createElement('button');b.id='inst';b.textContent=(document.documentElement.lang=='es'&&typeof LG!='undefined'&&LG=='en')?'📲 Install app':'📲 Instalar app';b.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;font:900 16px Nunito,sans-serif;border:0;border-radius:99px;padding:12px 18px;background:#ffb400;color:#2a1a4a;box-shadow:0 4px 0 #b57f00;cursor:pointer';b.onclick=()=>{DIP.prompt();DIP.userChoice.finally(()=>{b.remove();DIP=null})};document.body.appendChild(b)});
 addEventListener('appinstalled',()=>{const b=document.getElementById('inst');if(b)b.remove()});
