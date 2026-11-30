@@ -322,6 +322,42 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden)BGM.pause()
 const _sp6=speak;speak=function(t){BGM.volume=.1;_sp6(t);const iv=setInterval(()=>{if(!(window.speechSynthesis&&speechSynthesis.speaking)){BGM.volume=.4;clearInterval(iv)}},600)};
 title();
 </script><script>
+/* ---- v7: mapa político por países (Natural Earth vía world-atlas) ---- */
+const WA='https://cdn.jsdelivr.net/npm/world-atlas@2.0.2/countries-110m.json';let CTY=null;
+const ES={'United States of America':'EE. UU.','Canada':'Canadá','Mexico':'México','Brazil':'Brasil','Peru':'Perú','Greenland':'Groenlandia','Iceland':'Islandia','Norway':'Noruega','Sweden':'Suecia','Finland':'Finlandia','United Kingdom':'Reino Unido','Ireland':'Irlanda','France':'Francia','Spain':'España','Germany':'Alemania','Italy':'Italia','Poland':'Polonia','Ukraine':'Ucrania','Turkey':'Turquía','Russia':'Rusia','Kazakhstan':'Kazajistán','Japan':'Japón','Iran':'Irán','Iraq':'Irak','Saudi Arabia':'Arabia Saudí','Egypt':'Egipto','Libya':'Libia','Algeria':'Argelia','Morocco':'Marruecos','Mali':'Malí','Niger':'Níger','Sudan':'Sudán','Ethiopia':'Etiopía','Dem. Rep. Congo':'R. D. Congo','Kenya':'Kenia','South Africa':'Sudáfrica','Pakistan':'Pakistán','Afghanistan':'Afganistán','Myanmar':'Birmania','Thailand':'Tailandia','Papua New Guinea':'Papúa N. Guinea','New Zealand':'Nueva Zelanda','Zimbabwe':'Zimbabue','Tanzania':'Tanzania','Somalia':'Somalia','Mongolia':'Mongolia','Mozambique':'Mozambique','Zambia':'Zambia','Venezuela':'Venezuela','Colombia':'Colombia','Bolivia':'Bolivia','Paraguay':'Paraguay','Uruguay':'Uruguay','Cuba':'Cuba','Chad':'Chad','Nigeria':'Nigeria','Angola':'Angola','Namibia':'Namibia','Madagascar':'Madagascar','Indonesia':'Indonesia','Australia':'Australia','India':'India','China':'China','Argentina':'Argentina','Chile':'Chile','Ecuador':'Ecuador','Mauritania':'Mauritania','Portugal':'Portugal','Romania':'Rumanía','Greece':'Grecia','Vietnam':'Vietnam','Philippines':'Filipinas','Malaysia':'Malasia','Uzbekistan':'Uzbekistán','Israel':'Israel','Cameroon':'Camerún','Botswana':'Botsuana','Bahamas':'Bahamas'};
+const nm=k=>LG=='en'?(k.n=='United States of America'?'USA':k.n):(ES[k.n]||k.n);
+function topo(t){const[sx,sy]=t.transform.scale,[tx,ty]=t.transform.translate,arcs=t.arcs.map(a=>{let x=0,y=0;return a.map(q=>{x+=q[0];y+=q[1];return[x*sx+tx,y*sy+ty]})}),arc=i=>i<0?arcs[~i].slice().reverse():arcs[i],ring=r=>r.flatMap((i,k)=>{const a=arc(i);return k?a.slice(1):a});
+return t.objects.countries.geometries.map(g=>({n:g.properties.name,id:+g.id||0,A:new Set(g.arcs.flat(Infinity).map(i=>i<0?~i:i)),P:g.type=='Polygon'?[g.arcs.map(ring)]:g.type=='MultiPolygon'?g.arcs.map(p=>p.map(ring)):[]}))}
+function buildC(t){CTY=topo(t).filter(k=>k.n!='Antarctica').map(k=>{const p=new Path2D();let best=0,c=[0,0];k.P.forEach(poly=>{poly.forEach((r,j)=>{r.forEach((q,n)=>n?p.lineTo(X(q[0]),Y(q[1])):p.moveTo(X(q[0]),Y(q[1])));p.closePath();if(j==0){let a=1e9,b=-1e9,d=1e9,e=-1e9,sx=0,sy=0;r.forEach(q=>{a=Math.min(a,q[0]);b=Math.max(b,q[0]);d=Math.min(d,q[1]);e=Math.max(e,q[1]);sx+=q[0];sy+=q[1]});const ar=(b-a)*(e-d);if(ar>best){best=ar;c=[sx/r.length,sy/r.length]}}})});return{n:k.n,id:k.id,A:k.A,p,c,a:best}});colorC()}
+function colorC(){const by={};CTY.forEach((k,j)=>k.A.forEach(a=>(by[a]=by[a]||[]).push(j)));CTY.forEach((k,j)=>{k.nb=new Set();k.A.forEach(a=>by[a].forEach(q=>{if(q!=j)k.nb.add(q)}))});
+const use=PAL.map(()=>0),all=PAL.map((_,x)=>x);CTY.map((_,j)=>j).sort((a,b)=>CTY[b].nb.size-CTY[a].nb.size).forEach(j=>{const k=CTY[j],bad=new Set([...k.nb].map(q=>CTY[q].col).filter(x=>x!=null)),av=all.filter(x=>!bad.has(x)),c=(av.length?av:all).reduce((a,b)=>use[b]<use[a]?b:a);k.col=c;use[c]++})}
+async function loadWA(){let t=null;try{const r=await fetch(WA);if(!r.ok)throw 0;t=await r.json();try{localStorage.setItem('cm_wa',JSON.stringify(t))}catch(e){}}catch(e){try{t=JSON.parse(localStorage.getItem('cm_wa'))}catch(e2){}}
+if(!t)return;try{buildC(t);drawBase();if($('mp'))paint()}catch(e){console.error(e);CTY=null}}
+const _db0=drawBase,PAL=['#ffb454','#7bd88f','#ff9ec4','#c6a5ff','#ffe06a','#8fd3ff','#ffa38a'];
+drawBase=function(){if(!CTY){_db0();return}const c=base.getContext('2d'),g1=c.createLinearGradient(0,0,0,MH);g1.addColorStop(0,'#46b4e8');g1.addColorStop(1,'#1d5fb0');c.fillStyle=g1;c.fillRect(0,0,MW,MH);
+c.strokeStyle='rgba(255,255,255,.18)';c.lineWidth=2;for(let o=-180;o<=180;o+=30){c.beginPath();c.moveTo(X(o),0);c.lineTo(X(o),MH);c.stroke()}for(let a=-60;a<=80;a+=20){c.beginPath();c.moveTo(0,Y(a));c.lineTo(MW,Y(a));c.stroke()}
+CTY.forEach((k,j)=>{c.fillStyle=PAL[k.col];c.fill(k.p,'evenodd');c.strokeStyle='#fff';c.lineWidth=1.6;c.stroke(k.p)});
+c.textAlign='center';c.lineJoin='round';c.lineWidth=5;c.strokeStyle='rgba(0,0,0,.5)';c.fillStyle='#fff';
+if(!HARD){c.font='900 17px Nunito,sans-serif';CTY.filter(k=>k.a>140).forEach(k=>{const s=nm(k);c.strokeText(s,X(k.c[0]),Y(k.c[1]));c.fillText(s,X(k.c[0]),Y(k.c[1]))});
+c.font='italic 800 26px Nunito,sans-serif';c.fillStyle='#d9f3ff';LB2().forEach(l=>{c.strokeText(l[0],X(l[1]),Y(l[2]));c.fillText(l[0],X(l[1]),Y(l[2]))})}};
+function cAt(la,lo){if(!CTY)return null;const c=base.getContext('2d'),x=X(lo),y=Y(la);return CTY.find(k=>c.isPointInPath(k.p,x,y,'evenodd'))||null}
+paint=function(ans){const c=$('mp').getContext('2d');c.drawImage(base,0,0);
+const hi=(a,b,col)=>{const k=cAt(a,b);if(k){c.fillStyle=col;c.fill(k.p,'evenodd');c.strokeStyle='#fff';c.lineWidth=3;c.stroke(k.p)}return k},dot=(a,b,col,r)=>{c.beginPath();c.arc(X(b),Y(a),r,0,7);c.fillStyle=col;c.fill();c.lineWidth=5;c.strokeStyle='#fff';c.stroke()};
+if(g&&!ans)hi(g.la,g.lo,'rgba(255,255,255,.5)');if(ans)hi(ans.la,ans.lo,'rgba(255,208,0,.75)');
+if(g&&ans){c.setLineDash([14,10]);c.strokeStyle='#fff';c.lineWidth=4;c.beginPath();c.moveTo(X(g.lo),Y(g.la));c.lineTo(X(ans.lo),Y(ans.la));c.stroke();c.setLineDash([])}
+if(g)dot(g.la,g.lo,'#e5505a',14);if(ans){dot(ans.la,ans.lo,'#ffd000',18);c.font='28px sans-serif';c.textAlign='center';c.fillStyle='#000';c.fillText('⭐',X(ans.lo),Y(ans.la)+10)}
+const s=$('sel');if(s){const k=g&&!ans&&CTY?cAt(g.la,g.lo):null;s.textContent=g&&!ans&&CTY&&!HARD?(k?'📍 '+nm(k):(LG=='en'?'📍 Open sea':'📍 Mar abierto')):''}};
+const _cl7=clue;clue=function(){_cl7();const mw=$('mw');if(mw&&!$('sel'))mw.insertAdjacentHTML('afterend',"<p id='sel' style='margin:8px 0 0;font-weight:900;min-height:1.4em'></p>")};
+loadWA();
+</script>
+<script>
+/* ---- v8: banderas ---- */
+const FL={0:'MN',13:'AU',1:'EG',14:'IQ',2:'GR',3:'IT',10:'MX',4:'CA',5:'UZ',12:'ZW',18:'ML',6:'ES',16:'CL',7:'PE',19:'MX',8:'BS',11:'CN',15:'JP',9:'US'};
+const flag=id=>FL[id]?String.fromCodePoint(...[...FL[id]].map(c=>127397+c.charCodeAt())):'🌊';
+const _cl8=clue;clue=function(){_cl8();const m=MI[i],b=$('hb');if(!HARD&&b&&b.onclick){const h=b.onclick;let n=0;b.onclick=()=>{n++;if(n==1)h();else $('hn').textContent=(LG=='en'?'Its flag: ':'Su bandera: ')+flag(m.id)}}};
+const _c8=conf;conf=function(){const m=MI[i];_c8();const r=$('res');if(r){const a=CTY?cAt(m.la,m.lo):null;r.insertAdjacentHTML('afterbegin',`<p style='font-size:20px;font-weight:900;margin:0 0 6px'><span style='font-size:34px'>${flag(m.id)}</span> ${a?nm(a):m.pl}</p>`)}};
+</script>
+<script>
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(document.getElementById('inst'))return;const b=document.createElement('button');b.id='inst';b.textContent=(document.documentElement.lang=='es'&&typeof LG!='undefined'&&LG=='en')?'📲 Install app':'📲 Instalar app';b.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;font:900 16px Nunito,sans-serif;border:0;border-radius:99px;padding:12px 18px;background:#ffb400;color:#2a1a4a;box-shadow:0 4px 0 #b57f00;cursor:pointer';b.onclick=()=>{DIP.prompt();DIP.userChoice.finally(()=>{b.remove();DIP=null})};document.body.appendChild(b)});
 addEventListener('appinstalled',()=>{const b=document.getElementById('inst');if(b)b.remove()});
