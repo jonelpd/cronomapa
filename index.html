@@ -358,6 +358,28 @@ const _cl8=clue;clue=function(){_cl8();const m=MI[i],b=$('hb');if(!HARD&&b&&b.on
 const _c8=conf;conf=function(){const m=MI[i];_c8();const r=$('res');if(r){const a=CTY?cAt(m.la,m.lo):null;r.insertAdjacentHTML('afterbegin',`<p style='font-size:20px;font-weight:900;margin:0 0 6px'><span style='font-size:34px'>${flag(m.id)}</span> ${a?nm(a):m.pl}</p>`)}};
 </script>
 <script>
+/* ---- v9: ilustraciones mejoradas (luz, profundidad y animación) ---- */
+const SKY={3:'k',5:'k',6:'k',13:'k',15:'k',17:'n',9:'s'},SEA=[4,8,17];
+const cld=(x,y)=>`<ellipse cx='${x}' cy='${y}' rx='17' ry='5'/><ellipse cx='${x+9}' cy='${y-4}' rx='10' ry='5.5'/><ellipse cx='${x-9}' cy='${y-2}' rx='8' ry='4'/>`,
+mv=(v,d,b)=>`<animateTransform attributeName='transform' type='translate' values='${v}' dur='${d}s' begin='${b||0}s' repeatCount='indefinite'/>`,
+bird=(y,d,b)=>`<path d='M0 ${y} q3 -4 6 0 q3 -4 6 0' fill='none' stroke='#2a2a3a' stroke-width='1' opacity='.55'>${mv('-30 0;330 -14',d,b)}</path>`,
+wave=(y,d,o)=>`<path d='M-40 ${y} q10 -5 20 0 ${'t20 0 '.repeat(17)}' fill='none' stroke='rgba(255,255,255,${o})' stroke-width='1.3'>${mv('0 0;-40 0',d)}</path>`,
+an=(a,v,d,b)=>`<animate attributeName='${a}' values='${v}' dur='${d}s' begin='${b}s' repeatCount='indefinite'/>`;
+const FX={0:()=>[0,1,2].map(n=>`<circle cx='208' cy='46' r='6' fill='#c9c9c9' opacity='0'>${an('cy','46;10',4,n*1.3)}${an('opacity','.65;0',4,n*1.3)}${an('r',(5+n)+';'+(15+n*2),4,n*1.3)}</circle>`).join(''),
+15:()=>[0,1,2,3,4,5].map(n=>`<ellipse cx='${30+n*48}' cy='-4' rx='2.4' ry='1.6' fill='#ffb7d0'>${an('cy','-4;150',6+n%3,n*1.1)}${an('cx',`${30+n*48};${46+n*48};${24+n*48}`,3+n%2,0)}</ellipse>`).join('')};
+function scene(m){const k=m.id,b=BG[ORD[k]]||['#8fd3ff','#fff'],t=SKY[k]||'d',nt=t=='n'||t=='s',sea=SEA.includes(k),dk=t=='k',
+st=nt?Array.from({length:t=='s'?48:30},(_,n)=>`<circle cx='${(n*53+17)%300}' cy='${(n*29+7)%80}' r='${.5+n%3*.4}' fill='#fff'>${an('opacity','.95;.2;.95',2+n%4,n%5*.4)}</circle>`).join('')+`<path d='M0 0 l-14 5' stroke='#fff' stroke-width='1.2' opacity='0'>${mv('270 8;130 60',6,2)}${an('opacity','0;1;0',6,2)}</path>`:'',
+sx=dk?205:246,sy=dk?86:36,r0=dk?17:13,
+sun=t=='s'?'':nt?`<circle cx='246' cy='34' r='30' fill='url(#gl${k})' opacity='.5'/><circle cx='246' cy='34' r='15' fill='#f6f3dc'/><circle cx='241' cy='30' r='3' fill='#e0dcbc'/><circle cx='251' cy='39' r='2.4' fill='#e0dcbc'/>`:`<circle cx='${sx}' cy='${sy}' r='46' fill='url(#gl${k})'/><circle cx='${sx}' cy='${sy}' r='${r0}' fill='${dk?'#ffd48a':'#fff8c8'}'>${an('r',`${r0};${r0+2};${r0}`,5,0)}</circle>`,
+ridge=sea?'':`<path d='M0 120 L38 94 L78 114 L126 86 L182 116 L238 92 L300 114 V134H0Z' fill='${nt?'rgba(10,10,40,.3)':'rgba(70,50,100,.16)'}'/>`,
+cl=nt?'':`<g fill='#fff' opacity='.7'><g>${mv('-50 0;350 0',70,-25)}${cld(30,24)}</g><g>${mv('-50 0;350 0',95,-70)}${cld(60,46)}</g></g>${bird(50,42,-5)}${bird(62,58,-30)}`,
+wv=sea?wave(134,5,.5)+wave(141,8,.3):'';
+return `<svg viewBox='0 0 300 150' style='width:100%;border-radius:18px;display:block;margin-bottom:6px'><defs><linearGradient id='sk${k}' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='${b[0]}'/><stop offset='1' stop-color='${b[1]}'/></linearGradient><radialGradient id='gl${k}'><stop offset='0' stop-color='#fff' stop-opacity='.9'/><stop offset='1' stop-color='#fff' stop-opacity='0'/></radialGradient><filter id='ds${k}' x='-10%' y='-10%' width='120%' height='135%'><feGaussianBlur in='SourceAlpha' stdDeviation='2'/><feOffset dy='3'/><feComponentTransfer><feFuncA type='linear' slope='.35'/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in='SourceGraphic'/></feMerge></filter><linearGradient id='vg${k}' x1='0' y1='0' x2='0' y2='1'><stop offset='.55' stop-color='#000' stop-opacity='0'/><stop offset='1' stop-color='#000' stop-opacity='.3'/></linearGradient></defs><rect width='300' height='150' fill='url(#sk${k})'/>${st}${sun}${ridge}${cl}<g filter='url(#ds${k})'>${SA[k]?SA[k]():''}</g>${FX[k]?FX[k]():''}<path d='M0 128 Q80 112 160 124 T300 118 V150H0Z' fill='rgba(0,0,0,.28)'/>${wv}<rect width='300' height='150' fill='url(#vg${k})'/><rect x='.5' y='.5' width='299' height='149' fill='none' stroke='rgba(255,255,255,.35)'/></svg>`}
+/* Mesopotamia: zigurat de Ur con escalinata, río y palmeras */
+SA[14]=()=>sP('M0 126 Q80 114 160 124 T300 120 V150H0Z','#3b8fc4')+sP('M0 126 Q80 114 160 124 T300 120 V128 Q150 134 0 130Z','#7a9a45')+sR(88,102,124,22,'#c79a5e')+sR(104,82,92,22,'#d3a96c')+sR(120,64,60,20,'#ddbb82')+sR(138,48,24,16,'#3f6fb0')+sR(142,42,16,6,'#e8c84a')+sP('M139 124 L150 66 L161 124Z','#b88a52')+[0,1,2,3,4,5].map(n=>sR(143-n*0,100-n*10,14+n*0+0,1.6,'#8d6a3a')).join('')+[40,252].map(x=>sR(x,92,4,32,'#6b4a2a')+sP(`M${x+2} 92 Q${x-12} 80 ${x-18} 90 Q${x-6} 86 ${x+2} 92Z`,'#3f8f3f')+sP(`M${x+2} 92 Q${x+16} 80 ${x+22} 90 Q${x+10} 86 ${x+2} 92Z`,'#4fa04f')).join('');
+</script>
+
+<script>
 if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 let DIP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;if(document.getElementById('inst'))return;const b=document.createElement('button');b.id='inst';b.textContent=(document.documentElement.lang=='es'&&typeof LG!='undefined'&&LG=='en')?'📲 Install app':'📲 Instalar app';b.style.cssText='position:fixed;right:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:20;font:900 16px Nunito,sans-serif;border:0;border-radius:99px;padding:12px 18px;background:#ffb400;color:#2a1a4a;box-shadow:0 4px 0 #b57f00;cursor:pointer';b.onclick=()=>{DIP.prompt();DIP.userChoice.finally(()=>{b.remove();DIP=null})};document.body.appendChild(b)});
 addEventListener('appinstalled',()=>{const b=document.getElementById('inst');if(b)b.remove()});
